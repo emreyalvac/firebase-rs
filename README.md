@@ -1,6 +1,6 @@
 # firebase-rs
 
-[![Crates.io](https://img.shields.io/crates/v/firebase-rs.svg)](https://crates.io/crates/firebase-rs) [![docs.rs](https://docs.rs/firebase-rs/badge.svg)](https://docs.rs/firebase-rs) [![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
+[![Crates.io](https://img.shields.io/crates/v/firebase-rs.svg)](https://crates.io/crates/firebase-rs) [![docs.rs](https://docs.rs/firebase-rs/badge.svg)](https://docs.rs/firebase-rs) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Rust based Firebase library.
 ---
@@ -8,7 +8,7 @@ Rust based Firebase library.
 
 # Full Documentation
 
-[Documentation](https://docs.rs/firebase-rs/2.2.5/firebase_rs/)
+[Documentation](https://docs.rs/firebase-rs)
 
 # Features
 
@@ -50,12 +50,17 @@ let firebase = Firebase::new("https://myfirebase.firebaseio.com").unwrap().at("u
 ### With Real Time Events
 
 ````rust
-let firebase = Firebase::new("https://myfirebase.firebaseio.com").at("users").unwrap();
+let firebase = Firebase::new("https://myfirebase.firebaseio.com").unwrap().at("users");
 let stream = firebase.with_realtime_events().unwrap();
 stream
-.listen( | event_type, data| {
-println ! ("Type: {:?} Data: {:?}", event_type, data);
-}, | err| println!("{:?}", err), false).await;
+    .listen(
+        |event_type, data| {
+            println!("Type: {:?} Data: {:?}", event_type, data);
+        },
+        |err| println!("{:?}", err),
+        false,
+    )
+    .await;
 ````
 
 ### Read Data
@@ -159,8 +164,14 @@ firebase.update( &user).await;
 ### With Params
 
 ````rust
-let firebase = Firebase::new("https://myfirebase.firebaseio.com").unwrap().with_params().start_at(1).order_by("name").equal_to(5).finish();
-let result = firebase.get().await;
+let firebase = Firebase::new("https://myfirebase.firebaseio.com")
+    .unwrap()
+    .with_params()
+    .start_at(1)
+    .order_by("name")
+    .equal_to(5)
+    .finish();
+let result = firebase.get::<HashMap<String, User>>().await;
 ````
 
 ## Contributors

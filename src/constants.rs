@@ -9,24 +9,34 @@ pub const SHALLOW: &str = "shallow";
 pub const FORMAT: &str = "format";
 pub const EXPORT: &str = "export";
 
-#[derive(Debug, PartialEq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Method {
-    GET,
-    POST,
-    DELETE,
-    PATCH,
-    PUT,
+    Get,
+    Post,
+    Delete,
+    Patch,
+    Put,
 }
 
-#[derive(Debug)]
+impl From<Method> for reqwest::Method {
+    fn from(method: Method) -> Self {
+        match method {
+            Method::Get => Self::GET,
+            Method::Post => Self::POST,
+            Method::Delete => Self::DELETE,
+            Method::Patch => Self::PATCH,
+            Method::Put => Self::PUT,
+        }
+    }
+}
+
+#[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct Response {
     pub data: String,
 }
 
 impl Response {
     pub fn new() -> Self {
-        Self {
-            data: String::default(),
-        }
+        Self::default()
     }
 }
