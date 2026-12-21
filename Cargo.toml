@@ -1,7 +1,8 @@
 [package]
 name = "firebase-rs"
 edition = "2024"
-version = "2.2.5"
+rust-version = "1.85"
+version = "3.0.0"
 description = "Rust based Firebase library"
 readme = "README.md"
 repository = "https://github.com/emreyalvac/firebase-rs"

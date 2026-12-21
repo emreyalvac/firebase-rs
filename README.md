@@ -12,8 +12,17 @@ Rust based Firebase library.
 
 # Features
 
-- Server-Sent Events (a.k.a stream) (https://github.com/emreyalvac/firebase-rs#read-data-as-stream)
+- [Server-Sent Events (a.k.a stream)](#read-data-as-stream)
 - Generic Payload
+
+# Installation
+
+Requires Rust **1.85+** (Edition 2024).
+
+```toml
+[dependencies]
+firebase-rs = "3.0"
+```
 
 # How to use
 
@@ -81,7 +90,7 @@ struct User {
 }
 
 let firebase = Firebase::new("https://myfirebase.firebaseio.com").unwrap().at("users");
-let user = firebase.get::<HashMap<String, User>> ().await;
+let user = firebase.get::<HashMap<String, User>>().await;
 ````
 
 #### Read data with generic type (Single record)
@@ -106,7 +115,7 @@ struct User {
     name: String
 }
 
-let user = User { name: String::default () };
+let user = User { name: String::default() };
 let mut firebase = Firebase::new("https://myfirebase.firebaseio.com").unwrap().at("users");
 firebase.set_with_key("myKey", &user).await;
 ````
@@ -129,7 +138,7 @@ struct User {
     name: String
 }
 
-let user = User { name: String::default () };
+let user = User { name: String::default() };
 let firebase = Firebase::new("https://myfirebase.firebaseio.com").unwrap().at("users");
 firebase.set(&user).await;
 ````
@@ -154,9 +163,9 @@ struct User {
     name: String
 }
 
-let user = User { name: String::default () };
+let user = User { name: String::default() };
 let firebase = Firebase::new("https://myfirebase.firebaseio.com").unwrap().at("users").at("USER_ID");
-firebase.update( &user).await;
+firebase.update(&user).await;
 ````
 
 ---
