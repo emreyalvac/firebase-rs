@@ -2,7 +2,7 @@
 name = "firebase-rs"
 edition = "2024"
 rust-version = "1.85"
-version = "3.0.0"
+version = "3.0.1"
 description = "Async Rust client for the Firebase Realtime Database REST and Streaming (SSE) API"
 readme = "README.md"
 repository = "https://github.com/emreyalvac/firebase-rs"
